@@ -6,18 +6,18 @@ PackageVersion: master
 InstallerType: nullsoft
 UpgradeBehavior: install
 ProductCode: klickety
-ReleaseDate: 2026-11-01
+ReleaseDate: 2026-11-26
 Installers:
 - Architecture: x64
   Scope: user
-  InstallerUrl: https://cdn.kde.org/ci-builds/games/klickety/master/windows/klickety-master-1024-windows-cl-msvc2022-x86_64.exe
-  InstallerSha256: 568B38FF14E158758D8BEBC7A49DF15F6BA98B9C8F48EF832BDC51A1F682C6EE
+  InstallerUrl: https://cdn.kde.org/ci-builds/games/klickety/master/windows/klickety-master-1052-windows-cl-msvc2022-x86_64.exe
+  InstallerSha256: A9562713F312EBDE3E6D40A50A397ECA26483DBB6B6B64715558D09F1F4C4E8E
   InstallerSwitches:
     Custom: /CurrentUser
 - Architecture: x64
   Scope: machine
-  InstallerUrl: https://cdn.kde.org/ci-builds/games/klickety/master/windows/klickety-master-1024-windows-cl-msvc2022-x86_64.exe
-  InstallerSha256: 568B38FF14E158758D8BEBC7A49DF15F6BA98B9C8F48EF832BDC51A1F682C6EE
+  InstallerUrl: https://cdn.kde.org/ci-builds/games/klickety/master/windows/klickety-master-1052-windows-cl-msvc2022-x86_64.exe
+  InstallerSha256: A9562713F312EBDE3E6D40A50A397ECA26483DBB6B6B64715558D09F1F4C4E8E
   InstallerSwitches:
     Custom: /AllUsers
 ManifestType: installer
