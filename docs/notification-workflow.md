@@ -1,6 +1,6 @@
-# 📱 Notification-Based Workflow Guide
+# Notification-Based Workflow Guide
 
-This guide explains the **semi-automated workflow** where the automation prepares everything for you, sends notifications, and then you manually submit to Microsoft's repository when ready.
+This guide explains the semi-automated workflow where the automation prepares everything for you and uses GitHub for notification. The only notification channel is GitHub, through reviewer assignment and tags.
 
 ## 🎯 **Perfect Balance: Automation + Control**
 
@@ -10,17 +10,15 @@ This guide explains the **semi-automated workflow** where the automation prepare
 - ✅ Downloads and verifies installers
 - ✅ Creates complete manifest files
 - ✅ Creates PR in your fork for review
-- ✅ **Sends you notifications when ready**
+- ✅ **Notifies you in GitHub when ready**
 
 **What you do:**
 
-- 📱 Receive notification about new version
+- 🐙 Receive a GitHub notification about the new version
 - 👀 Review the automated PR (optional)
 - 🚀 Submit to Microsoft when you're ready
 
-## 📱 **Notification Options**
-
-### **🐙 GitHub Issues (Recommended)**
+## 🐙 **GitHub Notification**
 
 - ✅ **No setup required** - works immediately
 - ✅ Creates trackable issues in your repository
@@ -44,41 +42,11 @@ This guide explains the **semi-automated workflow** where the automation prepare
 3. Submit to Microsoft
 ```
 
-### **📧 Email Notifications**
-
-Perfect for immediate alerts on your phone/desktop.
-
-**Setup required:**
-
-- Gmail account with App Password
-- Configure 3 GitHub secrets
-
-**You receive:**
-
-- Rich HTML email with all details
-- Direct links to PRs and commands
-- Ready-to-copy PowerShell commands
-
-### **💬 Discord Notifications**
-
-Great if you use Discord for project management.
-
-**Setup required:**
-
-- Discord webhook URL
-- Configure 1 GitHub secret
-
-**You receive:**
-
-- Formatted embed message
-- Version details and status
-- Links to next steps
-
 ## 🚀 **Your Workflow After Notification**
 
-### **1. Receive Notification** 📱
+### **1. Receive Notification**
 
-You get notified via your chosen method(s) that a new version is ready.
+GitHub assigns you to the review PR and tags you in the PR and notification issue.
 
 ### **2. Review (Optional)** 👀
 
@@ -119,63 +87,16 @@ git push -u origin bitwig.bitwig-5.3.14
 ### **5. Clean Up** 🧹
 
 ```powershell
-# Close the GitHub issue (if using issue notifications)
+# Close the GitHub issue
 # Merge the automation PR in your fork
 # Delete the temporary branches when upstream PR is merged
 ```
 
-## ⚙️ **Setup Notifications**
+## 📊 **GitHub Notification Details**
 
-### **Quick Setup (GitHub Issues)**
-
-```powershell
-.\Tools\Setup-Notifications.ps1 -NotificationType github-issues
-```
-
-**Result:** Works immediately, no additional configuration needed!
-
-### **Email Setup**
-
-```powershell
-.\Tools\Setup-Notifications.ps1 -NotificationType email
-```
-
-Follow the prompts to configure Gmail App Password and GitHub secrets.
-
-### **Discord Setup**
-
-```powershell
-.\Tools\Setup-Notifications.ps1 -NotificationType discord
-```
-
-Follow the prompts to create webhook and configure GitHub secret.
-
-### **All Notifications**
-
-```powershell
-.\Tools\Setup-Notifications.ps1 -NotificationType all
-```
-
-Configure all notification types for maximum coverage.
-
-## 📊 **Notification Examples**
-
-### **GitHub Issue Example**
-
-- **Title:** `🎵 Bitwig Studio 5.3.14 Ready for Submission`
-- **Labels:** `automation`, `bitwig-studio`, `ready-for-submission`
-- **Content:** Complete setup instructions and commands
-
-### **Email Example**
-
-- **Subject:** `🎉 New Bitwig Studio 5.3.14 Ready for Submission`
-- **Content:** Rich HTML with links, commands, and status
-
-### **Discord Example**
-
-- **Embed:** Colored notification with version details
-- **Fields:** Version, status, next steps
-- **Links:** Direct to PRs and submission
+- **PR:** assigns `@JamesDBartlett3` as reviewer and tags them in the PR body
+- **Issue:** creates or reuses a trackable issue and tags `@JamesDBartlett3`
+- **Labels:** `automation`, `bitwig-studio`, `ready-for-review`
 
 ## 🔄 **Complete Example Workflow**
 

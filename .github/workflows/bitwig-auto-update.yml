@@ -32,11 +32,6 @@ jobs:
       needs-update: ${{ steps.update-manifest.outputs.needs-update }}
       pull-request-number: ${{ steps.create-pr.outputs.pull-request-number }}
       pull-request-url: ${{ steps.create-pr.outputs.pull-request-url }}
-    env:
-      EMAIL_USERNAME: ${{ secrets.EMAIL_USERNAME }}
-      EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
-      EMAIL_TO: ${{ secrets.EMAIL_TO }}
-      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -202,38 +197,7 @@ jobs:
     needs: update
     if: always()
     runs-on: ubuntu-latest
-    env:
-      EMAIL_USERNAME: ${{ secrets.EMAIL_USERNAME }}
-      EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
-      EMAIL_TO: ${{ secrets.EMAIL_TO }}
-      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
     steps:
-      - name: Send Email Notification
-        if: needs.update.outputs.needs-update == 'true' && needs.update.outputs.pull-request-number != '' && env.EMAIL_USERNAME != '' && env.EMAIL_PASSWORD != '' && env.EMAIL_TO != ''
-        uses: dawidd6/action-send-mail@v3
-        with:
-          server_address: smtp.gmail.com
-          server_port: 587
-          username: ${{ env.EMAIL_USERNAME }}
-          password: ${{ env.EMAIL_PASSWORD }}
-          subject: "🎉 New Bitwig Studio ${{ needs.update.outputs.new-version }} Ready for Review"
-          to: ${{ env.EMAIL_TO }}
-          from: "Bitwig Automation <${{ env.EMAIL_USERNAME }}>"
-          html_body: |
-            <h2>🎵 New Bitwig Studio Version Ready!</h2>
-            <p><strong>Version:</strong> ${{ needs.update.outputs.new-version }}</p>
-            <p><strong>Previous Version:</strong> ${{ needs.update.outputs.current-version }}</p>
-            <p><strong>Review PR:</strong> <a href="${{ needs.update.outputs.pull-request-url }}">${{ needs.update.outputs.pull-request-url }}</a></p>
-            <h3>✅ What's Ready</h3>
-            <ul>
-              <li>Downloaded and verified the available Bitwig installers</li>
-              <li>Calculated SHA256 checksums</li>
-              <li>Generated the Bitwig manifest set</li>
-              <li>Validated the manifests with <code>winget validate</code></li>
-            </ul>
-            <h3>🚀 Ready to Submit</h3>
-            <p>The PR branch contains only the new manifest files and is branched from <code>master</code>. Review the changes, then submit this PR directly to upstream <a href="https://github.com/microsoft/winget-pkgs">microsoft/winget-pkgs</a> — no manual file copying needed.</p>
-
       - name: Create GitHub Issue Notification
         if: needs.update.outputs.needs-update == 'true' && needs.update.outputs.pull-request-number != ''
         uses: actions/github-script@v7
@@ -309,35 +273,6 @@ jobs:
               delete params.labels;
               await github.rest.issues.create(params);
             }
-
-      - name: Send Discord Notification
-        if: needs.update.outputs.needs-update == 'true' && needs.update.outputs.pull-request-number != '' && env.DISCORD_WEBHOOK != ''
-        run: |
-          payload=$(cat <<'JSON'
-          {
-            "embeds": [
-              {
-                "title": "🎵 New Bitwig Studio Release Ready",
-                "description": "Version ${{ needs.update.outputs.new-version }} is ready to submit to upstream. Review the PR, then submit it directly to microsoft/winget-pkgs — no manual file copying needed.",
-                "color": 3066993,
-                "fields": [
-                  {
-                    "name": "Previous Version",
-                    "value": "${{ needs.update.outputs.current-version }}",
-                    "inline": true
-                  },
-                  {
-                    "name": "Review PR",
-                    "value": "${{ needs.update.outputs.pull-request-url }}",
-                    "inline": false
-                  }
-                ]
-              }
-            ]
-          }
-          JSON
-          )
-          curl -H "Content-Type: application/json" -X POST -d "$payload" "$DISCORD_WEBHOOK"
 
       - name: Console Notification
         run: |
