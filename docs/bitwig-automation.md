@@ -9,6 +9,9 @@ This automation keeps the Bitwig Studio package in a fork up to date by checking
 - **Generates**: Creates the three required winget manifest files in the current repository format
 - **Validates**: Runs `winget validate` before opening a PR
 - **Submits**: Opens a review PR in your fork
+- **Deduplicates**: Reuses the existing notification issue instead of opening one for every run
+- **Reconciles**: Closes redundant fork PRs and notification issues when upstream already contains the version
+- **Notifies**: Assigns `@JamesDBartlett3` as the PR reviewer and tags them in the PR and issue
 
 ## 📁 Files
 
@@ -67,7 +70,10 @@ You can also run the update script manually:
 4. **Metadata**: Calculates SHA256 hashes and reads MSI ProductCodes when they are available
 5. **Manifest Creation**: Generates all three required YAML files
 6. **Validation**: Runs `winget validate --manifest <folder>`
-7. **Pull Request**: Opens a review PR in your fork, always targeting `master`
+7. **Upstream Check**: Checks whether the target version already exists in `microsoft/winget-pkgs`
+8. **Redundancy Cleanup**: Closes matching fork PRs and notification issues when upstream already has the version
+9. **Pull Request**: Opens a review PR in your fork, always targeting `master`, with `@JamesDBartlett3` as reviewer
+10. **Notification**: Reuses the matching open GitHub issue instead of creating a duplicate each day
 
 ### URL Pattern
 
